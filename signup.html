@@ -1,44 +1,35 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!DOCTYPE html><html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Signup</title>
-
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signup</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body { background:#050510; color:white; display:flex; justify-content:center; align-items:center; height:100vh; }
+.glass { background:rgba(255,255,255,0.03); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.1); }
+</style>
 </head>
+<body><div class="glass p-8 rounded-2xl w-80 text-center">
+<h2 class="text-xl font-bold mb-4">Signup</h2><form onsubmit="signupUser(event)">
+<input type="text" id="name" placeholder="Name" class="w-full p-3 mb-3 rounded bg-white/5 border border-white/10">
+<input type="email" id="email" placeholder="Email" class="w-full p-3 mb-3 rounded bg-white/5 border border-white/10">
+<input type="password" id="password" placeholder="Password" class="w-full p-3 mb-3 rounded bg-white/5 border border-white/10">
+<button class="w-full bg-indigo-600 p-3 rounded">Signup</button>
+</form><p class="mt-4 text-sm">Already have an account? <a href="index.html" class="text-indigo-400">Login</a></p>
+</div><script>
+function signupUser(e){
+ e.preventDefault();
 
-<body>
+ let name = document.getElementById("name").value;
+ let email = document.getElementById("email").value;
+ let password = document.getElementById("password").value;
 
-  <div class="login-box">
+ localStorage.setItem("name", name);
+ localStorage.setItem("email", email);
+ localStorage.setItem("password", password);
 
-    <h1>Create Account</h1>
-
-    <p class="subtitle">
-      Get started with AI Decision Support System
-    </p>
-
-    <input type="text" placeholder="Full Name">
-
-    <input type="email" placeholder="Enter Email">
-
-    <input type="password" placeholder="Create Password">
-
-    <button>
-      Sign Up
-    </button>
-
-    <p class="bottom-text">
-      Already have an account?
-
-      <a href="index.html">
-        Login
-      </a>
-    </p>
-
-  </div>
-
-</body>
-
+ alert("Signup Successful ✅");
+ window.location.href = "index.html";
+}
+</script></body>
 </html>

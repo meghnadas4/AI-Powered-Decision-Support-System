@@ -2,41 +2,96 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="stylesheet" href="style.css">
+<title>Login</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+body{
+  background:#050510;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.glass{
+  background:rgba(255,255,255,0.03);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+</style>
+
 </head>
 
 <body>
 
-  <div class="login-box">
+<div class="glass p-8 rounded-2xl w-80 text-center">
 
-    <h1>AI Decision Support System</h1>
+<h2 class="text-xl font-bold mb-4">
+Login
+</h2>
 
-    <p class="subtitle">
-      Login to continue
-    </p>
+<form onsubmit="loginUser(event)">
 
-    <input type="email" placeholder="Enter Email">
+<input
+type="email"
+id="email"
+placeholder="Email"
+class="w-full p-3 mb-3 rounded bg-white/5 border border-white/10">
 
-    <input type="password" placeholder="Enter Password">
+<input
+type="password"
+id="password"
+placeholder="Password"
+class="w-full p-3 mb-3 rounded bg-white/5 border border-white/10">
 
-    <button>
-      Login
-    </button>
+<button class="w-full bg-indigo-600 p-3 rounded">
+Login
+</button>
 
-    <p class="bottom-text">
-      Don't have an account?
+</form>
 
-      <a href="signup.html">
-        Get Started
-      </a>
-    </p>
+<p class="mt-4 text-sm">
+Don't have an account?
+<a href="signup.html" class="text-indigo-400">
+Signup
+</a>
+</p>
 
-  </div>
+</div>
+
+<script>
+
+function loginUser(e){
+
+ e.preventDefault();
+
+ let email = document.getElementById("email").value;
+ let password = document.getElementById("password").value;
+
+ let storedEmail = localStorage.getItem("email");
+ let storedPassword = localStorage.getItem("password");
+
+ if(email === storedEmail && password === storedPassword){
+
+     alert("Welcome to AI Decision Support System 🚀");
+
+ } else {
+
+     alert("Invalid Email or Password ❌");
+
+ }
+
+}
+
+</script>
 
 </body>
-
 </html>
